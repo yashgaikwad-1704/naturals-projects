@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+      crossorigin="anonymous"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+      crossorigin="anonymous"
+    ></script>
+
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: Nunito;
+        text-decoration: none;
+        list-style: none;
+        font-weight: 600;
+      }
+
+      h1,
+      h2,
+      h3,
+      h5,
+      h6 {
+        font-weight: bolder;
+      }
+
+      body {
+        background: #eef3cf;
+        overflow-x: hidden;
+      }
+
+      .navbar {
+        background: white;
+        padding: 1rem 0;
+      }
+
+      .nav-logo {
+        height: 4.5rem;
+        object-fit: contain;
+      }
+
+      .nav-btn {
+        position: relative;
+        right: 38rem;
+
+        font-size: 1rem;
+        padding: 0.5rem 1.5rem;
+        font-weight: 500;
+        border-radius: 6px;
+        background-color: rgb(28, 155, 72);
+        color: white;
+        border: none;
+        white-space: nowrap;
+      }
+
+      .custom-search-input {
+        width: 18rem;
+        height: 3rem;
+        background: #aaa6a6;
+        color: white;
+        border: none;
+      }
+      .custom-search-input::placeholder {
+        color: white;
+      }
+
+      .nav-search-btn {
+        height: 3rem;
+        width: 3rem;
+        background: rgb(28, 155, 72);
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .nav-search-btn img {
+        width: 1.2rem;
+        height: 1.2rem;
+        object-fit: contain;
+      }
+
+      .nav-tabs-section {
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .nav-drop {
+        gap: 2rem;
+        padding: 1rem 0;
+        flex-wrap: wrap;
+      }
+
+      .nav-drop .nav-link {
+        color: white;
+        font-weight: 500;
+        padding: 0;
+        font-size: 1.1rem;
+        transition: color 0.2s ease-in-out;
+      }
+
+      .nav-drop .nav-link:hover {
+        color: rgb(28, 155, 72);
+      }
+
+      .blog-section {
+        background-color: #eef3cf;
+        padding: 5rem 0;
+      }
+
+      .blog-heading {
+        font-family: "Playfair Display", serif;
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 0.5rem;
+      }
+
+      .blog-breadcrumb {
+        font-family: "Nunito", sans-serif;
+        font-size: 0.9rem;
+        color: #6c757d;
+      }
+
+      .blog-breadcrumb .text-success {
+        color: #28a745 !important;
+      }
+
+      .blog-card {
+        background: transparent;
+        border: none;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .blog-img-wrapper {
+        overflow: hidden;
+        margin-bottom: 1.5rem;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+      }
+
+      .blog-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+
+      .blog-card:hover .blog-img {
+        transform: scale(1.05);
+      }
+
+      .blog-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        height: 100%;
+        width: 100%;
+      }
+
+      .blog-title {
+        font-family: "Nunito", sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        color: #1a1a1a;
+        text-transform: uppercase;
+        margin-bottom: 1.5rem;
+        line-height: 1.5;
+        max-width: 90%;
+      }
+
+      .btn-blog {
+        background-color: #00a651;
+        color: white;
+        font-weight: 700;
+        padding: 0.6rem 2rem;
+        border: none;
+        border-radius: 4px;
+        font-family: "Nunito", sans-serif;
+        transition:
+          background-color 0.3s,
+          transform 0.2s;
+        width: 100%;
+        max-width: 250px;
+      }
+
+      .btn-blog:hover {
+        background-color: #008f45;
+        color: white;
+        transform: translateY(-2px);
+      }
+
+      .pagination-section {
+        background-color: #eef3cf;
+        padding: 2rem 0 5rem 0;
+      }
+
+      .pagination-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        font-family: "Nunito", sans-serif;
+        font-weight: 600;
+      }
+
+      .page-item {
+        text-decoration: none;
+        color: #1a1a1a;
+        width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        transition: all 0.3s ease;
+        font-size: 1.1rem;
+      }
+
+      .page-item.active {
+        background-color: #00a651;
+        color: white;
+        box-shadow: 0 4px 10px rgba(0, 166, 81, 0.3);
+      }
+
+      .page-item:not(.active):hover {
+        color: #00a651;
+        background-color: rgba(0, 166, 81, 0.1);
+      }
+
+      .page-dots {
+        color: #1a1a1a;
+        font-size: 1.1rem;
+        letter-spacing: 2px;
+      }
+
+      .next-arrow {
+        font-size: 1.2rem;
+      }
+
+      .main-footer {
+        background: #3d3f45;
+        color: #fff;
+        padding: 70px 0 40px;
+        position: relative;
+        font-size: 15px;
+      }
+
+      .footer-title {
+        color: #9fa3aa;
+        font-size: 14px;
+        letter-spacing: 1.5px;
+        margin-bottom: 25px;
+      }
+
+      .footer-col p {
+        line-height: 1.8;
+        margin-bottom: 15px;
+      }
+
+      .footer-icon i {
+        margin-right: 10px;
+        font-size: 16px;
+      }
+
+      .footer-list li {
+        margin-bottom: 12px;
+      }
+
+      .footer-list a {
+        color: #fff;
+        transition: 0.3s;
+        text-decoration: none;
+      }
+
+      .footer-list a:hover {
+        opacity: 0.7;
+        text-decoration: none;
+      }
+
+      .footer-social a {
+        display: inline-flex;
+        width: 45px;
+        height: 45px;
+        background: #2f3136;
+        border-radius: 50%;
+        align-items: center;
+        justify-content: center;
+        margin: 0 6px;
+        color: #fff;
+        font-size: 18px;
+        transition: 0.3s;
+        text-decoration: none;
+      }
+
+      .footer-social a:hover {
+        background: rgb(28, 155, 72);
+        transform: scale(1.2);
+      }
+
+      .back-to-top {
+        position: absolute;
+        right: 30px;
+        bottom: 30px;
+        width: 45px;
+        height: 45px;
+        background: #2f3136;
+        color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        font-size: 22px;
+        transition: transform 0.3s;
+      }
+
+      .back-to-top:hover {
+        transform: scale(1.1);
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="top-heading">
+      <h5 class="w-100 fs-6 bg-success py-2 text-center text-white m-0">
+        *This is only a brand name and does not represent its true nature.
+      </h5>
+    </section>
+
+    <nav class="navbar navbar-expand-lg">
+      <div class="container-fluid px-4 px-lg-5">
+        <a class="navbar-brand me-auto" href="#">
+          <img
+            src="images/Logo-with-asterisk-01-1.jpg"
+            alt="Logo"
+            class="nav-logo"
+          />
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="fa fa-bars"></span>
+        </button>
+
+        <div class="d-flex align-items-center gap-3 ms-auto d-none d-lg-flex">
+          <button class="nav-btn">Order Now</button>
+
+          <form class="d-flex align-items-center">
+            <input
+              class="form-control custom-search-input me-0 rounded-0 rounded-start"
+              type="search"
+              placeholder="Search "
+              aria-label="Search"
+            />
+            <button
+              class="btn btn-outline-success nav-search-btn rounded-0 rounded-end"
+              type="submit"
+            >
+              <img src="images/search--v2.webp" alt="Search" />
+            </button>
+          </form>
+        </div>
+      </div>
+    </nav>
+
+    <section class="nav-tabs-section bg-dark">
+      <ul class="nav nav-drop justify-content-center align-items-center m-0">
+        <li class="nav-item">
+          <a class="nav-link" href="treeOrTreat.html">Tree Or Treat</a>
+        </li>
+
+        <li class="nav-item dropdown mega-dropdown">
+          <a class="nav-link dropdown-toggle" href="products.html" id="productDropdown">
+            Products
+          </a>
+
+          <div
+            class="dropdown-menu mega-menu"
+            aria-labelledby="productDropdown"
+          >
+            <div class="mega-grid">
+              <div class="mega-item">
+                <img src="images/round-the-year.png" alt="" />
+                <p>Round The Year</p>
+              </div>
+
+              <div class="mega-item">
+                <img src="images/festive-special.png" alt="" />
+                <p>Festive Special</p>
+              </div>
+
+              <div class="mega-item">
+                <img src="images/seasonal.png" alt="" />
+                <p>Seasonal</p>
+              </div>
+
+              <div class="mega-item">
+                <img src="images/no-added-sugar.png" alt="" />
+                <p>No Added Sugar</p>
+              </div>
+
+              <div class="mega-item">
+                <img src="images/berry-festival.png" alt="" />
+                <p>Berry Festival</p>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="OurLegacy.html">Our Legacy</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="magic.html">Malai Magic</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="franchise.html">Franchise Queries</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="StoreLocator.html">Store Locator</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="blogs.html">Blogs</a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="blog-section">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="blog-heading">BLOG</h2>
+          <p class="blog-breadcrumb">
+            Home – <span class="text-success">Blog</span>
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6">
+            <div class="blog-card h-75">
+              <div class="blog-img-wrapper">
+                <img
+                  src="https://images.unsplash.com/photo-1512909006721-3d6018887383?q=80&w=800&auto=format&fit=crop"
+                  alt="Holiday Ice Cream"
+                  class="img-fluid blog-img"
+                />
+              </div>
+              <div class="blog-content">
+                <h5 class="blog-title">
+                  MAKE YOUR HOLIDAYS SWEETER WITH NATURAL'S ICE CREAM SANTA
+                  CONTEST
+                </h5>
+                <a href="#" class="btn btn-blog">View Blog</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="blog-card h-75">
+              <div class="blog-img-wrapper">
+                <img
+                  src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?q=80&w=800&auto=format&fit=crop"
+                  alt="Raspberry Chocolate Ice Cream"
+                  class="img-fluid blog-img"
+                />
+              </div>
+              <div class="blog-content">
+                <h5 class="blog-title">
+                  ADD A SWEET TWIST TO YOUR FESTIVITIES WITH RASPBERRY CHOCOLATE
+                  ICE CREAM
+                </h5>
+                <a href="#" class="btn btn-blog">View Blog</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="blog-card h-75">
+              <div class="blog-img-wrapper">
+                <img
+                  src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?q=80&w=800&auto=format&fit=crop"
+                  alt="Raspberry Chocolate Ice Cream"
+                  class="img-fluid blog-img"
+                />
+              </div>
+              <div class="blog-content">
+                <h5 class="blog-title">
+                  ADD A SWEET TWIST TO YOUR FESTIVITIES WITH RASPBERRY CHOCOLATE
+                  ICE CREAM
+                </h5>
+                <a href="#" class="btn btn-blog">View Blog</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 mx-auto">
+            <div class="blog-card h-75">
+              <div class="blog-img-wrapper">
+                <img
+                  src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?q=80&w=800&auto=format&fit=crop"
+                  alt="Winter Inspired Ice Cream"
+                  class="img-fluid blog-img"
+                />
+              </div>
+              <div class="blog-content">
+                <h5 class="blog-title">
+                  3 WINTER-INSPIRED ICE CREAM YOU'LL LOVE
+                </h5>
+                <a href="#" class="btn btn-blog">View Blog</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pagination-section">
+      <div class="container d-flex justify-content-center align-items-center">
+        <div class="pagination-wrapper">
+          <a href="?blogs.html" class="page-item active">1</a>
+
+          <a href="?blogs2.html" class="page-item">2</a>
+          <a href="?blogs3.html" class="page-item">3</a>
+          <a href="?blogs4.html" class="page-item">4</a>
+          <a href="?blogs5.html" class="page-item">5</a>
+          <a href="?blogs6.html" class="page-item">6</a>
+          <a>
+            <i class="fa fa-angle-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="main-footer">
+      <div class="container px-4">
+        <div class="row">
+          <div class="col-lg-3 col-md-6 mb-4">
+            <h6 class="footer-title">CONTACT US</h6>
+            <p>
+              Plot 55 ABCD &amp; 56 D, Kandivali Industrial Estate,<br />
+              Charkop, Kandivali (W), Mumbai – 400 067.
+            </p>
+            <p class="footer-icon">
+              <i class="fa fa-envelope"></i> customercare@naturalicecreams.in
+            </p>
+            <p class="footer-icon">
+              <i class="fa fa-headphones"></i> 8080801984
+            </p>
+          </div>
+
+          <div class="col-lg-3 col-md-6 mb-4 footer-divider">
+            <h6 class="footer-title">ABOUT NATURALS</h6>
+            <ul class="footer-list">
+              <li><a href="#">Ingredient Story</a></li>
+              <li><a href="#">Our Legacy</a></li>
+              <li><a href="#">Franchise Queries</a></li>
+            </ul>
+            <h6 class="footer-title mt-4">FRANCHISE QUERIES</h6>
+            <ul class="footer-list">
+              <li><a href="#">Become a Business Partner</a></li>
+              <li><a href="#">Franchise FAQ</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 col-md-6 mb-4 footer-divider">
+            <h6 class="footer-title">OTHERS</h6>
+            <ul class="footer-list">
+              <li><a href="#">Artist Collaboration</a></li>
+              <li><a href="#">Store locator</a></li>
+              <li><a href="#">CSR</a></li>
+              <li><a href="#">Legal</a></li>
+              <li><a href="#">Nutritional Info</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Blogs</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 col-md-6 mb-4 footer-divider">
+            <h6 class="footer-title">SHOP</h6>
+            <ul class="footer-list">
+              <li><a href="#">Round The Year</a></li>
+              <li><a href="#">Festive Special</a></li>
+              <li><a href="#">Seasonal</a></li>
+              <li><a href="#">No Added Sugar</a></li>
+              <li><a href="#">Berry Festival</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-social text-center">
+          <a href="#"><i class="fa fa-whatsapp"></i></a>
+          <a href="#"><i class="fa fa-instagram"></i></a>
+          <a href="#"><i class="fa fa-facebook"></i></a>
+          <a href="#"><i class="fa fa-youtube-play"></i></a>
+          <a href="#"><i class="fa fa-twitter"></i></a>
+          <a href="#"><i class="fa fa-linkedin"></i></a>
+        </div>
+      </div>
+
+      <a href="#" class="back-to-top">
+        <i class="fa fa-angle-up"></i>
+      </a>
+    </footer>
+  </body>
+</html>

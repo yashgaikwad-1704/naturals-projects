@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+      crossorigin="anonymous"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+      crossorigin="anonymous"
+    ></script>
+    <title>Document</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: Nunito;
+        text-decoration: none;
+        list-style: none;
+        font-weight: 600;
+      }
+
+      h1,
+      h2,
+      h3,
+      h5,
+      h6 {
+        font-weight: bolder;
+      }
+
+      body {
+        background: #eef3cf;
+        overflow-x: hidden;
+      }
+
+      .navbar {
+        background: white;
+        padding: 1rem 0;
+      }
+
+      .nav-logo {
+        height: 4.5rem;
+        object-fit: contain;
+      }
+
+      .nav-btn {
+        position: relative;
+        right: 38rem;
+
+        font-size: 1rem;
+        padding: 0.5rem 1.5rem;
+        font-weight: 500;
+        border-radius: 6px;
+        background-color: rgb(28, 155, 72);
+        color: white;
+        border: none;
+        white-space: nowrap;
+      }
+
+      .custom-search-input {
+        width: 18rem;
+        height: 3rem;
+        background: #aaa6a6;
+        color: white;
+        border: none;
+      }
+      .custom-search-input::placeholder {
+        color: white;
+      }
+
+      .nav-search-btn {
+        height: 3rem;
+        width: 3rem;
+        background: rgb(28, 155, 72);
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .nav-search-btn img {
+        width: 1.2rem;
+        height: 1.2rem;
+        object-fit: contain;
+      }
+
+      .nav-tabs-section {
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .nav-drop {
+        gap: 2rem;
+        padding: 1rem 0;
+        flex-wrap: wrap;
+      }
+
+      .nav-drop .nav-link {
+        color: white;
+        font-weight: 500;
+        padding: 0;
+        font-size: 1.1rem;
+        transition: color 0.2s ease-in-out;
+      }
+
+      .nav-drop .nav-link:hover {
+        color: rgb(28, 155, 72);
+      }
+      .nav-link:hover,
+      .nav-item.dropdown:hover .nav-link {
+        color: #4caf50 !important;
+      }
+
+      .dropdown-menu {
+        border: none;
+        border-radius: 4px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        padding: 30px;
+        margin-top: 0px !important;
+        width: 600px;
+        display: none;
+        background-color: #fff;
+
+
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      @media (min-width: 992px) {
+        .nav-item.dropdown {
+          position: static;
+        }
+
+
+        .nav-item.dropdown:hover .dropdown-menu {
+          display: block;
+        }
+
+        .dropdown-menu {
+          position: absolute;
+          left: 50%;
+          top: 100%;
+          transform: translateX(-50%);
+        }
+      }
+
+      .mega-menu-link {
+        text-decoration: none;
+        color: #333;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transition: transform 0.2s ease;
+      }
+
+      .mega-menu-link:hover {
+        transform: translateY(-5px);
+        color: #4caf50;
+      }
+
+      .menu-img {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 50%;
+        margin-bottom: 15px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .menu-text {
+        font-size: 14px;
+        font-weight: 500;
+        text-align: center;
+      }
+
+      .hero-image-section-img {
+        height: 30rem;
+        width: 100%;
+        object-fit: cover;
+      }
+
+      .origin-section {
+        background-color: #eef3cf;
+      }
+
+      .origin-text {
+        color: #6c757d;
+        font-weight: 500;
+        line-height: 1.8;
+        font-size: 0.95rem;
+        text-align: left;
+      }
+
+      @media (min-width: 992px) {
+        .origin-text {
+          text-align: justify;
+        }
+      }
+
+      .art-section {
+        background-color: #eef3cf;
+        padding: 5rem 0;
+        overflow: hidden;
+      }
+
+      .art-heading {
+        font-family: "Nunito", sans-serif;
+
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 1.5rem;
+        letter-spacing: 1px;
+      }
+
+      .art-text {
+        font-family: "Nunito", sans-serif;
+        font-size: 0.95rem;
+        color: #6c757d;
+        line-height: 1.9;
+        font-weight: 500;
+      }
+
+      .image-wrapper {
+        position: relative;
+        width: 100%;
+      }
+
+      .main-art-img {
+        border-radius: 4px;
+        width: 100%;
+        object-fit: cover;
+      }
+
+      .branch-decor {
+        position: absolute;
+        right: -80px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 150px;
+        opacity: 0.9;
+        z-index: 0;
+      }
+
+      .content-col {
+        z-index: 1;
+      }
+
+      @media (max-width: 991px) {
+        .art-heading {
+          font-size: 2rem;
+          text-align: center;
+        }
+
+        .art-text {
+          text-align: justify;
+        }
+      }
+      .source-story-section {
+        background-color: #eef3cf;
+        padding-top: 5rem;
+      }
+
+      .source-heading {
+        font-family: "Playfair Display", serif;
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #1a1a1a;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+      .main-footer {
+        background: #3d3f45;
+        color: #fff;
+        padding: 70px 0 40px;
+        position: relative;
+        font-size: 15px;
+      }
+
+      .footer-title {
+        color: #9fa3aa;
+        font-size: 14px;
+        letter-spacing: 1.5px;
+        margin-bottom: 25px;
+      }
+
+      .footer-col p {
+        line-height: 1.8;
+        margin-bottom: 15px;
+      }
+
+      .footer-icon i {
+        margin-right: 10px;
+        font-size: 16px;
+      }
+
+      .footer-list li {
+        margin-bottom: 12px;
+      }
+
+      .footer-list a {
+        color: #fff;
+        transition: 0.3s;
+        text-decoration: none;
+      }
+
+      .footer-list a:hover {
+        opacity: 0.7;
+        text-decoration: none;
+      }
+
+      .footer-social a {
+        display: inline-flex;
+        width: 45px;
+        height: 45px;
+        background: #2f3136;
+        border-radius: 50%;
+        align-items: center;
+        justify-content: center;
+        margin: 0 6px;
+        color: #fff;
+        font-size: 18px;
+        transition: 0.3s;
+        text-decoration: none;
+      }
+
+      .footer-social a:hover {
+        background: rgb(28, 155, 72);
+        transform: scale(1.2);
+      }
+
+      .back-to-top {
+        position: absolute;
+        right: 30px;
+        bottom: 30px;
+        width: 45px;
+        height: 45px;
+        background: #2f3136;
+        color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        font-size: 22px;
+        transition: transform 0.3s;
+      }
+
+      .back-to-top:hover {
+        transform: scale(1.1);
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="top-heading">
+      <h5 class="w-100 fs-6 bg-success py-2 text-center text-white m-0">
+        *This is only a brand name and does not represent its true nature.
+      </h5>
+    </section>
+
+    <nav class="navbar navbar-expand-lg">
+      <div class="container-fluid px-4 px-lg-5">
+        <a class="navbar-brand me-auto" href="index.html">
+
+          <img
+            src="images/Logo-with-asterisk-01-1.jpg"
+            alt="Logo"
+            class="nav-logo"
+          />
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="fa fa-bars"></span>
+        </button>
+
+        <div class="d-flex align-items-center gap-3 ms-auto d-none d-lg-flex">
+          <button class="nav-btn">Order Now</button>
+
+          <form class="d-flex align-items-center">
+            <input
+              class="form-control custom-search-input me-0 rounded-0 rounded-start"
+              type="search"
+              placeholder="Search "
+              aria-label="Search"
+            />
+            <button
+              class="btn btn-outline-success nav-search-btn rounded-0 rounded-end"
+              type="submit"
+            >
+             <img src="images/search.png" alt="Search" />      
+
+            </button>
+          </form>
+        </div>
+      </div>
+    </nav>
+
+    <section class="nav-tabs-section bg-dark">
+      <ul class="nav nav-drop justify-content-center align-items-center m-0">
+        <li class="nav-item">
+          <a class="nav-link" href="treeOrTreat.html">Tree Or Treat</a>
+        </li>
+
+        <li class="nav-item dropdown position-relative">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="productsDropdown"
+            role="button"
+            aria-expanded="false"
+          >
+            Products
+          </a>
+
+          <div class="dropdown-menu" aria-labelledby="productsDropdown">
+            <div class="row g-4 justify-content-center">
+              <div class="col-4">
+                <a href="RoundYear.html" class="mega-menu-link">
+                  <img
+                    src="images/Festive-1.png"
+                    class="menu-img"
+                    alt="Round The Year"
+                  />
+                  <span class="menu-text">Round The Year</span>
+                </a>
+              </div>
+              <div class="col-4">
+                <a href="products.html" class="mega-menu-link">
+                  <img
+                    src="images/Festive-2.png"
+                    class="menu-img"
+                    alt="Festive Special"
+                  />
+                  <span class="menu-text">Festive Special</span>
+                </a>
+              </div>
+              <div class="col-4">
+                <a href="Seasonal.html" class="mega-menu-link">
+                  <img
+                    src="images/Festive-3.png"
+                    class="menu-img"
+                    alt="Seasonal"
+                  />
+                  <span class="menu-text">Seasonal</span>
+                </a>
+              </div>
+              <div class="col-4">
+                <a href="NoSugar.html" class="mega-menu-link">
+                  <img
+                    src="images/Festive-4.png"
+                    class="menu-img"
+                    alt="No Added Sugar"
+                  />
+                  <span class="menu-text">No Added Sugar</span>
+                </a>
+              </div>
+              <div class="col-4">
+                <a href="Berryfest.html" class="mega-menu-link">
+                  <img
+                    src="images/Festive-5.png"
+                    class="menu-img"
+                    alt="Berry Festival"
+                  />
+                  <span class="menu-text">Berry Festival</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="OurLegacy.html">Our Legacy</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="magic.html">Malai Magic</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="franchise.html">Franchise Queries</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="StoreLocator.html">Store Locator</a>
+        </li>
+      </ul>
+    </section>
+    <section class="hero-image">
+      <div class="hero-image-section">
+        <img
+          class="hero-image-section-img"
+          src="images/hero2.png"
+          alt="Hero Banner"
+        />
+      </div>
+    </section>
+
+    <section class="origin-section py-5">
+      <div class="container">
+        <div class="row align-items-center justify-content-center">
+          <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+            <p class="origin-text">
+              You are an original when you stay true to what you know. This is
+              the philosophy that Naturals Ice cream has lived by since 1984. We
+              started off in the fruit business even before we ventured into the
+              ice cream business. This helped us gain an in-depth understanding
+              of fruits which proved to be an advantage when we started making
+              fruit ice creams.
+            </p>
+          </div>
+
+          <div class="col-lg-5 col-md-6">
+            <p class="origin-text">
+              Even when we started innovating with various flavours, we chose to
+              hone what we knew best and never really moved away from our true
+              beginnings. Little wonder that fruit ice creams have become our
+              specialty. We are known for our truly original flavours. In a
+              market full of artificial flavours, our ingredients do the
+              talking. That’s why our secret recipe will always be – our
+              originality.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="art-section">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6 mb-5 mb-lg-0">
+            <div class="image-wrapper">
+              <img
+                src="images/fruit-pa.png"
+                alt="Papaya and Mango Art"
+                class="img-fluid main-art-img"
+              />
+            </div>
+          </div>
+
+          <div class="col-lg-5 offset-lg-1 position-relative content-col">
+            <h2 class="art-heading">ART OF MAKING ICE CREAM</h2>
+            <p class="art-text">
+              Naturals ice cream is loved across the country. A cup of Naturals
+              ice cream is usually devoured in no time at all. This is in stark
+              contrast to the process that we follow to make our ice cream. It's
+              slow and unhurried. The original taste of our ice creams is
+              precisely due to the small batches in which they are made and the
+              time we allow them to be created in. While we have continued to
+              grow, we still make our ice creams with a lot of love, care and
+              TIME. And originality of course!
+            </p>
+
+            <img src="images/" alt="" class="branch-decor d-none d-lg-block" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="source-story-section">
+      <div class="container text-center mb-5">
+        <h2 class="source-heading">SOURCE STORY</h2>
+      </div>
+
+      <div class="container-fluid p-0">
+        <img
+          src="images/Story2.png"
+          alt="Source Story Banner showing Mangoes from Ratnagiri, Coconuts from Karnataka, Guavas from Prayagraj, and Sitaphal from Saswad"
+          class="img-fluid w-100"
+        />
+      </div>
+    </section>
+
+    <footer class="main-footer">
+      <div class="container px-4">
+        <div class="row">
+          <div class="col-lg-3 col-md-6 mb-4">
+            <h6 class="footer-title">CONTACT US</h6>
+            <p>
+              Plot 55 ABCD &amp; 56 D, Kandivali Industrial Estate,<br />
+              Charkop, Kandivali (W), Mumbai – 400 067.
+            </p>
+            <p class="footer-icon">
+              <i class="fa fa-envelope"></i> customercare@naturalicecreams.in
+            </p>
+            <p class="footer-icon">
+              <i class="fa fa-headphones"></i> 8080801984
+            </p>
+          </div>
+
+          <div class="col-lg-3 col-md-6 mb-4 footer-divider">
+            <h6 class="footer-title">ABOUT NATURALS</h6>
+            <ul class="footer-list">
+              <li><a href="#">Ingredient Story</a></li>
+              <li><a href="#">Our Legacy</a></li>
+              <li><a href="#">Franchise Queries</a></li>
+            </ul>
+            <h6 class="footer-title mt-4">FRANCHISE QUERIES</h6>
+            <ul class="footer-list">
+              <li><a href="#">Become a Business Partner</a></li>
+              <li><a href="#">Franchise FAQ</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 col-md-6 mb-4 footer-divider">
+            <h6 class="footer-title">OTHERS</h6>
+            <ul class="footer-list">
+              <li><a href="#">Artist Collaboration</a></li>
+              <li><a href="#">Store locator</a></li>
+              <li><a href="#">CSR</a></li>
+              <li><a href="#">Legal</a></li>
+              <li><a href="#">Nutritional Info</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Blogs</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 col-md-6 mb-4 footer-divider">
+            <h6 class="footer-title">SHOP</h6>
+            <ul class="footer-list">
+              <li><a href="#">Round The Year</a></li>
+              <li><a href="#">Festive Special</a></li>
+              <li><a href="#">Seasonal</a></li>
+              <li><a href="#">No Added Sugar</a></li>
+              <li><a href="#">Berry Festival</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-social text-center">
+          <a href="#"><i class="fa fa-whatsapp"></i></a>
+          <a href="#"><i class="fa fa-instagram"></i></a>
+          <a href="#"><i class="fa fa-facebook"></i></a>
+          <a href="#"><i class="fa fa-youtube-play"></i></a>
+          <a href="#"><i class="fa fa-twitter"></i></a>
+          <a href="#"><i class="fa fa-linkedin"></i></a>
+        </div>
+      </div>
+
+      <a href="#" class="back-to-top">
+        <i class="fa fa-angle-up"></i>
+      </a>
+    </footer>
+  </body>
+</html>
